@@ -104,7 +104,6 @@
       if (window.DilipAudio) window.DilipAudio.playPing();
       renderProbeNodes(true);
     }
-    window.openLatencyProbe = openProbeModal;
 
     function closeProbeModal() {
       if (!probeModal) return;

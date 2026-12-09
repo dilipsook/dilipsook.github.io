@@ -7,20 +7,14 @@
   'use strict';
 
   document.addEventListener('DOMContentLoaded', () => {
-    // Select all cards across projects, pillars, timeline, skills, metrics, certs, contact, and gallery
+    // Select all cards across projects, pillars, timeline, skills, stats, and gallery
     const targetCards = document.querySelectorAll(`
       .project-card,
       .pillar-card,
       .timeline-card,
-      .metric-card,
       .stat-card,
       .skill-item,
       .story-card,
-      .cert-card,
-      .honors-card,
-      .edu-card,
-      .contact-info-card,
-      .contact-form-card,
       .finops-calculator-wrap,
       .arch-visualizer-box
     `);

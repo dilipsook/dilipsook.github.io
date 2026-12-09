@@ -148,17 +148,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
-  function isInsideScrollable(el) {
-    if (!el || el === document.body || el === document.documentElement) return false;
-    return Boolean(el.closest('.modal-container, .terminal-body, .palette-results-list, .mobile-menu, pre'));
-  }
-
   // ---------------------------------------------------------------------------
   // Keyboard Navigation: 144Hz Smooth Gliding
   // ---------------------------------------------------------------------------
   window.addEventListener('keydown', (e) => {
     const active = document.activeElement;
-    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable)) {
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable)) {
       return;
     }
     if (isInsideScrollable(active)) return;
@@ -258,8 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     sideScrollHud.addEventListener('click', () => {
-      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      const activeSec = getActiveSection(scrollY);
+      const activeSec = getActiveSection(currentY);
       const currIndex = sections.findIndex(s => s.id === activeSec.id);
       if (currIndex >= 0 && currIndex < sections.length - 1) {
         const nextEl = document.getElementById(sections[currIndex + 1].id);

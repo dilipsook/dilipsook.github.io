@@ -30,12 +30,9 @@
     const max = parseFloat(slider.max) || 200000;
     const val = parseFloat(slider.value) || 35000;
     const pct = ((val - min) / (max - min)) * 100;
-    const theme = document.documentElement.getAttribute('data-theme');
-    const isLight = theme === 'light';
-    const isHalo = theme === 'halo';
-    const emptyTrack = isLight ? '#cbd5e1' : isHalo ? 'rgba(0, 240, 255, 0.2)' : 'rgba(255, 255, 255, 0.18)';
-    const fillEnd = isHalo ? '#00f0ff' : '#10b981';
-    const fillGradient = 'linear-gradient(to right, #10b981 0%, ' + fillEnd + ' ' + pct + '%, ' + emptyTrack + ' ' + pct + '%, ' + emptyTrack + ' 100%)';
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const emptyTrack = isLight ? '#cbd5e1' : 'rgba(255, 255, 255, 0.18)';
+    const fillGradient = 'linear-gradient(to right, #10b981 0%, #10b981 ' + pct + '%, ' + emptyTrack + ' ' + pct + '%, ' + emptyTrack + ' 100%)';
     slider.style.setProperty('background', fillGradient, 'important');
     slider.style.setProperty('--slider-pct', pct + '%');
   }
@@ -81,9 +78,8 @@
   }
 
   slider.addEventListener('input', updateCalculator);
-  new MutationObserver(() => updateSliderTrack()).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme']
+  document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+    setTimeout(updateSliderTrack, 60);
   });
 
   // Smooth entrance count-up & slider glide when FinOps section comes into view

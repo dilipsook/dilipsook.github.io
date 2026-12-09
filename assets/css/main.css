@@ -98,38 +98,6 @@
   --card-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
-[data-theme="halo"] {
-  color-scheme: dark;
-  --bg-primary: #020813;
-  --bg-secondary: #051024;
-  --bg-tertiary: #091a36;
-  --bg-card: rgba(7, 22, 46, 0.8);
-  --bg-card-hover: rgba(10, 32, 66, 0.92);
-  --bg-glass: rgba(4, 14, 30, 0.86);
-  --border-subtle: rgba(0, 240, 255, 0.16);
-  --border-focus: #00f0ff;
-  --border-card: rgba(0, 240, 255, 0.24);
-
-  --apple-blue: #00d2ff;
-  --apple-blue-glow: #00f0ff;
-  --apple-emerald: #10b981;
-  --apple-amber: #fbbf24;
-  --apple-purple: #60a5fa;
-  --apple-cyan: #00f0ff;
-
-  --gradient-cinema: linear-gradient(180deg, #e0faff 15%, #38bdf8 65%, #fbbf24 100%);
-  --gradient-aurora: linear-gradient(135deg, #00f0ff 0%, #0284c7 50%, #fbbf24 100%);
-  --gradient-pill: linear-gradient(135deg, rgba(0, 240, 255, 0.14) 0%, rgba(251, 191, 36, 0.06) 100%);
-
-  --text-primary: #ecfeff;
-  --text-secondary: #bae6fd;
-  --text-muted: #7dd3fc;
-  --text-dim: #38bdf8;
-
-  --glow-cinema: 0 12px 45px -10px rgba(0, 240, 255, 0.55), 0 0 28px rgba(251, 191, 36, 0.25);
-  --card-shadow: 0 20px 48px -15px rgba(0, 6, 18, 0.9), inset 0 1px 0 0 rgba(0, 240, 255, 0.28);
-}
-
 /* ==========================================================================
    CSS Reset & Base
    ========================================================================== */
@@ -305,6 +273,14 @@ img {
   margin-bottom: 52px;
 }
 
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 .section-tag {
   display: inline-flex;
   align-items: center;
