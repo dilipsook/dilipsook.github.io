@@ -43,18 +43,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Preload Critical LCP Hero Image for Instant Paint -->
-  <link rel="preload" as="image" href="assets/images/profile/DSC_0004_web.jpg" type="image/jpeg" fetchpriority="high">
+  <!-- Instant Pre-Paint Theme Hydration (Zero FOUC) -->
+  <script>
+    (function(){try{var t=localStorage.getItem('dilip-theme-v3');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+  </script>
 
-  <!-- Google Fonts CDN: High-Speed Parallel Delivery with swap display -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <!-- Preload Critical LCP Hero Image & Base Stylesheet -->
+  <link rel="preload" as="image" href="assets/images/profile/DSC_0004_web.jpg" type="image/jpeg" fetchpriority="high">
+  <link rel="preload" as="style" href="assets/css/main.css?v=20261209-ux-v2">
+
+  <!-- Google Fonts CDN: Non-Blocking Async Parallel Delivery -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/main.css?v=20261128-perf-v3">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261128-perf-v3">
-  <link rel="stylesheet" href="assets/css/animations.css?v=20261128-perf-v3">
-  <link rel="stylesheet" href="assets/css/swarm.css?v=20261128-perf-v3">
-  <link rel="stylesheet" href="assets/css/liquid-glass.css?v=20261128-perf-v3">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261209-ux-v2">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261209-ux-v2">
+  <link rel="stylesheet" href="assets/css/animations.css?v=20261209-ux-v2">
+  <link rel="stylesheet" href="assets/css/swarm.css?v=20261209-ux-v2">
+  <link rel="stylesheet" href="assets/css/liquid-glass.css?v=20261209-ux-v2">
 </head>
 <body>
 
@@ -292,10 +299,10 @@
               <div class="cyber-orbit-ring cyber-ring-1" aria-hidden="true"></div>
               <div class="cyber-orbit-ring cyber-ring-2" aria-hidden="true"></div>
 
-              <!-- Universe Cosmic Motion Backdrop -->
+              <!-- Universe Cosmic Motion Backdrop (Deferred post-LCP hydration) -->
               <div class="holo-video-backdrop" aria-hidden="true">
-                <video autoplay loop muted playsinline preload="metadata" poster="assets/media/universe.jpg" class="holo-universe-video">
-                  <source src="assets/media/universe.mp4" type="video/mp4">
+                <video autoplay loop muted playsinline preload="none" poster="assets/media/universe.jpg" class="holo-universe-video">
+                  <source data-src="assets/media/universe.mp4" type="video/mp4">
                 </video>
                 <div class="holo-video-mask"></div>
               </div>
@@ -537,6 +544,7 @@
               <div class="arch-inspector-panel">
                 <div class="inspector-header">
                   <div class="inspector-type" id="inspectorType">Network Ingress</div>
+                  <span class="inspector-status-pill" id="inspectorStatus">● HEALTHY</span>
                   <h4 class="inspector-title" id="inspectorTitle">Route 53 &amp; Anycast DNS</h4>
                   <div class="inspector-sub" id="inspectorSubtitle">Global Edge Ingress</div>
                 </div>
@@ -579,6 +587,12 @@
                     <span>$5K/mo</span>
                     <span>$100K/mo</span>
                     <span>$200K+/mo</span>
+                  </div>
+                  <div class="finops-presets-row" aria-label="Spend Benchmark Presets">
+                    <button type="button" class="finops-preset-btn" data-spend="15000">$15K Startup</button>
+                    <button type="button" class="finops-preset-btn active" data-spend="35000">$35K Growth</button>
+                    <button type="button" class="finops-preset-btn" data-spend="100000">$100K Scale</button>
+                    <button type="button" class="finops-preset-btn" data-spend="200000">$200K Global</button>
                   </div>
                 </div>
 
@@ -989,7 +1003,9 @@
           </div>
 
           <div class="timeline-wrap">
-            <div class="timeline-line"></div>
+            <div class="timeline-line">
+              <div class="timeline-line-progress" id="timelineLineProgress"></div>
+            </div>
 
                         <!-- Milestone 1: Cognizant (Current) -->
             <div class="timeline-item reveal">
@@ -1159,6 +1175,15 @@
             <button class="skill-tab-btn" data-skill-group="devops">DevOps &amp; IaC</button>
             <button class="skill-tab-btn" data-skill-group="finops">FinOps &amp; Cost</button>
             <button class="skill-tab-btn" data-skill-group="systems">Systems &amp; Middleware</button>
+          </div>
+
+          <!-- Skills Quick Search & Live Count -->
+          <div class="skills-toolbar reveal">
+            <div class="skills-search-wrap">
+              <span class="skills-search-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="skillsSearchInput" class="skills-search-input" placeholder="Filter 79 capabilities (e.g. Terraform, LIMS, FinOps, EKS, RDS)..." aria-label="Filter Multi-Cloud Capabilities">
+            </div>
+            <span class="skills-count-badge" id="skillsCountBadge">Showing 79 Capabilities</span>
           </div>
 
           <!-- Skills Grid with Icons -->
@@ -2102,21 +2127,21 @@
   </div>
 
   <!-- Scripts (Deferred for High-Speed Asynchronous Parsing & Execution) -->
-  <script defer src="assets/js/audio-fx.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/telemetry-hud.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/command-palette.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/spotlight.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/canvas-network.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/finops-calculator.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/counter-animations.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/card-tilt.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/architecture-visualizer.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/cloud-terminal.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/scroll-progress.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/blueprint-diagrams.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/skills-reel.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/swarm.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/tab-presence.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/main.js?v=20261128-perf-v3"></script>
+  <script defer src="assets/js/audio-fx.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/telemetry-hud.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/command-palette.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/spotlight.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/canvas-network.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/finops-calculator.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/counter-animations.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/card-tilt.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/architecture-visualizer.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/cloud-terminal.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/scroll-progress.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/blueprint-diagrams.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/skills-reel.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/swarm.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/tab-presence.js?v=20261209-ux-v2"></script>
+  <script defer src="assets/js/main.js?v=20261209-ux-v2"></script>
 </body>
 </html>

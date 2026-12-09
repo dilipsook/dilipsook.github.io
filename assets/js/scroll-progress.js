@@ -118,6 +118,16 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollBtn.classList.remove('visible');
       }
     }
+
+    // Animate Career Journey Timeline Line Progress
+    const timelineWrap = document.querySelector('.timeline-wrap');
+    const timelineProgressEl = document.getElementById('timelineLineProgress');
+    if (timelineWrap && timelineProgressEl) {
+      const rect = timelineWrap.getBoundingClientRect();
+      const triggerY = window.innerHeight * 0.68;
+      const ratio = Math.min(1, Math.max(0, (triggerY - rect.top) / Math.max(1, rect.height)));
+      timelineProgressEl.style.transform = `scaleY(${ratio.toFixed(4)})`;
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -148,12 +158,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
+  function isInsideScrollable(el) {
+    if (!el || el === document.body || el === document.documentElement) return false;
+    return Boolean(el.closest('.modal-container, .terminal-body, .palette-results-list, .mobile-menu, pre'));
+  }
+
   // ---------------------------------------------------------------------------
   // Keyboard Navigation: 144Hz Smooth Gliding
   // ---------------------------------------------------------------------------
   window.addEventListener('keydown', (e) => {
     const active = document.activeElement;
-    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable)) {
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable)) {
       return;
     }
     if (isInsideScrollable(active)) return;
@@ -253,7 +268,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     sideScrollHud.addEventListener('click', () => {
-      const activeSec = getActiveSection(currentY);
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const activeSec = getActiveSection(scrollY);
       const currIndex = sections.findIndex(s => s.id === activeSec.id);
       if (currIndex >= 0 && currIndex < sections.length - 1) {
         const nextEl = document.getElementById(sections[currIndex + 1].id);

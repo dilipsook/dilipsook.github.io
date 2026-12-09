@@ -4,29 +4,51 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  // Dynamic-Island-Style Floating Toast Notification
+  let dilipToastTimer = null;
+  window.DilipToast = function showToast(msg) {
+    let toast = document.getElementById('dilipToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'dilipToast';
+      toast.className = 'dilip-toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(dilipToastTimer);
+    dilipToastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
+  };
+
     // Theme Toggle (Dark / Light Mode) - DEFAULT TO DARK MODE
   const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   // Default strictly to dark mode across all visitor sessions
   const savedTheme = localStorage.getItem('dilip-theme-v3') || 'dark';
 
-  function setTheme(theme) {
+  function setTheme(theme, announce = false) {
     if (theme === 'light') {
       document.documentElement.setAttribute('data-theme', 'light');
       if (themeToggleBtn) themeToggleBtn.textContent = '🌙';
+      if (themeColorMeta) themeColorMeta.setAttribute('content', '#f5f5f7');
       localStorage.setItem('dilip-theme-v3', 'light');
+      if (announce) window.DilipToast('☀️ Executive Light Mode');
     } else {
       document.documentElement.setAttribute('data-theme', 'dark');
       if (themeToggleBtn) themeToggleBtn.textContent = '☀️';
+      if (themeColorMeta) themeColorMeta.setAttribute('content', '#030712');
       localStorage.setItem('dilip-theme-v3', 'dark');
+      if (announce) window.DilipToast('🌙 Obsidian Dark Mode');
     }
   }
 
   // Initialize theme with dark mode default
-  setTheme(savedTheme);
+  setTheme(savedTheme, false);
 
   themeToggleBtn?.addEventListener('click', () => {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    setTheme(isLight ? 'dark' : 'light');
+    setTheme(isLight ? 'dark' : 'light', true);
   });
 
 
@@ -162,27 +184,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Skills Matrix Tab Switcher
+  // 5. Skills Matrix Tab Switcher, Live Search & Staggered Cascade
   const skillTabs = document.querySelectorAll('.skill-tab-btn');
   const skillItems = document.querySelectorAll('.skill-item');
+  const skillsSearchInput = document.getElementById('skillsSearchInput');
+  const skillsCountBadge = document.getElementById('skillsCountBadge');
+  let activeSkillGroup = 'all';
+
+  function filterSkillsMatrix(animate = false) {
+    const query = (skillsSearchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    skillItems.forEach((item) => {
+      const itemGroups = (item.getAttribute('data-group') || '').split(/\s+/);
+      const nameText = (item.querySelector('.skill-name')?.textContent || '').toLowerCase();
+      const matchesGroup = activeSkillGroup === 'all' || itemGroups.includes(activeSkillGroup);
+      const matchesSearch = !query || nameText.includes(query) || itemGroups.some(g => g.includes(query));
+
+      if (matchesGroup && matchesSearch) {
+        item.style.display = 'flex';
+        if (animate) {
+          item.classList.remove('skill-animate-in');
+          item.style.animationDelay = `${Math.min(visibleCount * 16, 260)}ms`;
+          void item.offsetWidth;
+          item.classList.add('skill-animate-in');
+        }
+        visibleCount++;
+      } else {
+        item.style.display = 'none';
+        item.classList.remove('skill-animate-in');
+      }
+    });
+
+    if (skillsCountBadge) {
+      skillsCountBadge.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'Capability' : 'Capabilities'}`;
+    }
+  }
 
   skillTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       skillTabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-
-      const group = tab.getAttribute('data-skill-group') || 'all';
-
-      skillItems.forEach(item => {
-        const itemGroups = (item.getAttribute('data-group') || '').split(/\s+/);
-        if (group === 'all' || itemGroups.includes(group)) {
-          item.style.display = 'flex';
-        } else {
-          item.style.display = 'none';
-        }
-      });
+      activeSkillGroup = tab.getAttribute('data-skill-group') || 'all';
+      filterSkillsMatrix(true);
     });
   });
+
+  skillsSearchInput?.addEventListener('input', () => filterSkillsMatrix(false));
+  filterSkillsMatrix(false);
 
   // 6. Project Architecture Deep-Dive Modal
   const modalBackdrop = document.getElementById('projectModal');
@@ -376,6 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
       navigator.clipboard.writeText('dilipsook@gmail.com').then(() => {
+        if (window.DilipToast) window.DilipToast('✓ Copied dilipsook@gmail.com');
         const origText = copyBtn.textContent;
         copyBtn.textContent = 'Copied! ✓';
         copyBtn.style.background = '#10b981';
@@ -404,7 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const message = document.getElementById('contactMessage')?.value.trim();
 
     if (!name || !email || !message) {
-      alert('Please fill out all required fields.');
+      if (window.DilipToast) window.DilipToast('⚠️ Please fill out all required fields');
       return;
     }
 
@@ -500,6 +550,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight) {
       el.classList.add('revealed');
+    }
+  });
+
+  // 10. Post-LCP Lazy Video Hydration (Frees bandwidth for instant First Paint)
+  window.addEventListener('load', () => {
+    const hydrateVideo = () => {
+      const video = document.querySelector('.holo-universe-video');
+      if (!video) return;
+      const srcEl = video.querySelector('source[data-src]');
+      if (srcEl) {
+        srcEl.src = srcEl.getAttribute('data-src');
+        srcEl.removeAttribute('data-src');
+        video.load();
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    };
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(hydrateVideo, { timeout: 1400 });
+    } else {
+      setTimeout(hydrateVideo, 350);
     }
   });
 

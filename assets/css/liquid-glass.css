@@ -403,7 +403,7 @@ body {
   color: #059669 !important;
 }
 
-/* Card Hover Elevation */
+/* Card Hover Elevation (non-!important transform preserves 3D VisionOS tilt JS) */
 .pillar-card:hover,
 .project-card:hover,
 .project-cinema-card:hover,
@@ -415,7 +415,7 @@ body {
 .contact-form-card:hover {
   border-color: var(--ios-glass-border-hover) !important;
   box-shadow: var(--ios-glass-shadow-hover) !important;
-  transform: translateY(-5px) scale(1.008) !important;
+  transform: translateY(-5px) scale(1.008);
 }
 
 /* Portrait Pod & Keynote Badge Floating Precision */
@@ -1680,4 +1680,17 @@ body {
     inset 0 1px 1px 0 rgba(255, 255, 255, 1),
     0 0 25px rgba(236, 72, 153, 1),
     0 0 40px rgba(0, 240, 255, 0.85) !important;
+}
+
+/* Symmetrical 1-Row Hero CTA Bar on Wide Desktop (>=1200px) */
+@media (min-width: 1200px) {
+  .hero-cta-group {
+    gap: 10px !important;
+  }
+  .hero-cta-group > a,
+  .hero-cta-group > button {
+    padding: 0 16px !important;
+    height: 46px !important;
+    font-size: 0.85rem !important;
+  }
 }

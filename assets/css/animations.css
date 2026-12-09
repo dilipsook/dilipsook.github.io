@@ -349,6 +349,41 @@
   overflow: hidden;
 }
 
+/* Staggered Skill Pop-In Cascade & Metric Specular Sheen */
+@keyframes skillPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.skill-item.skill-animate-in {
+  animation: skillPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes portraitGlintSweep {
+  0%, 72% { transform: translateX(-160%) skewX(-22deg); opacity: 0; }
+  80% { opacity: 0.55; }
+  100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
+}
+
+.holo-portrait-frame::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  pointer-events: none;
+  z-index: 4;
+  animation: portraitGlintSweep 7.5s ease-in-out infinite;
+}
+
 .btn-cinema-primary::after {
   content: '';
   position: absolute;

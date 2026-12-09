@@ -22,7 +22,7 @@
   if (!slider || !spendDisplay || !savingsDisplay) return;
 
   function formatCurrency(val) {
-    return '$' + Math.round(val).toLocaleString();
+    return '$' + Math.round(val).toLocaleString('en-US');
   }
 
   function updateSliderTrack() {
@@ -77,7 +77,54 @@
     updateSliderTrack();
   }
 
-  slider.addEventListener('input', updateCalculator);
+  const presetBtns = document.querySelectorAll('.finops-preset-btn');
+  let glideAnimId = null;
+
+  function syncPresetHighlight(val) {
+    presetBtns.forEach(btn => {
+      const target = parseFloat(btn.getAttribute('data-spend'));
+      btn.classList.toggle('active', Math.abs(target - val) < 1250);
+    });
+  }
+
+  function animateToSpend(targetVal, duration = 550) {
+    if (glideAnimId) cancelAnimationFrame(glideAnimId);
+    const startVal = parseFloat(slider.value) || 35000;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      slider.value = Math.round(startVal + (targetVal - startVal) * ease);
+      updateCalculator();
+      if (progress < 1) {
+        glideAnimId = requestAnimationFrame(step);
+      } else {
+        slider.value = targetVal;
+        updateCalculator();
+        glideAnimId = null;
+      }
+    }
+    glideAnimId = requestAnimationFrame(step);
+  }
+
+  presetBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = parseFloat(btn.getAttribute('data-spend'));
+      if (!isNaN(target)) {
+        if (window.DilipAudio) window.DilipAudio.playClick();
+        animateToSpend(target, 520);
+      }
+    });
+  });
+
+  slider.addEventListener('input', () => {
+    if (glideAnimId) {
+      cancelAnimationFrame(glideAnimId);
+      glideAnimId = null;
+    }
+    updateCalculator();
+  });
   document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
     setTimeout(updateSliderTrack, 60);
   });
@@ -91,27 +138,19 @@
         if (entry.isIntersecting && !animatedEntrance) {
           animatedEntrance = true;
           entranceObserver.disconnect();
-          const targetVal = 35000;
-          const startVal = 10000;
-          const startTime = performance.now();
-          const duration = 750;
-          function animateStep(now) {
-            const progress = Math.min((now - startTime) / duration, 1);
-            // Ease-out cubic
-            const ease = 1 - Math.pow(1 - progress, 3);
-            const currentVal = Math.round(startVal + (targetVal - startVal) * ease);
-            slider.value = currentVal;
-            updateCalculator();
-            if (progress < 1) {
-              requestAnimationFrame(animateStep);
-            }
-          }
-          requestAnimationFrame(animateStep);
+          slider.value = 10000;
+          animateToSpend(35000, 750);
         }
       });
     }, { threshold: 0.15 });
     entranceObserver.observe(finopsSection);
   }
+
+  const origUpdateCalc = updateCalculator;
+  updateCalculator = function() {
+    origUpdateCalc();
+    syncPresetHighlight(parseFloat(slider.value) || 35000);
+  };
 
   updateCalculator();
 })();
