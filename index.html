@@ -43,18 +43,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Preload Critical LCP Hero Image for Instant Paint -->
-  <link rel="preload" as="image" href="assets/images/profile/DSC_0004_web.jpg" type="image/jpeg" fetchpriority="high">
+  <!-- Instant Pre-Paint Theme Hydration (Zero FOUC) -->
+  <script>
+    (function(){try{var t=localStorage.getItem('dilip-theme-v3');if(t==='light'||t==='halo'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+  </script>
 
-  <!-- Google Fonts CDN: High-Speed Parallel Delivery with swap display -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <!-- Preload Critical LCP Hero Image & Base Stylesheet -->
+  <link rel="preload" as="image" href="assets/images/profile/DSC_0004_web.jpg" type="image/jpeg" fetchpriority="high">
+  <link rel="preload" as="style" href="assets/css/main.css?v=20261209-halo-v1">
+
+  <!-- Google Fonts CDN: Non-Blocking Async Parallel Delivery -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/css/main.css?v=20261128-perf-v3">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261128-perf-v3">
-  <link rel="stylesheet" href="assets/css/animations.css?v=20261128-perf-v3">
-  <link rel="stylesheet" href="assets/css/swarm.css?v=20261128-perf-v3">
-  <link rel="stylesheet" href="assets/css/liquid-glass.css?v=20261128-perf-v3">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261209-halo-v1">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261209-halo-v1">
+  <link rel="stylesheet" href="assets/css/animations.css?v=20261209-halo-v1">
+  <link rel="stylesheet" href="assets/css/swarm.css?v=20261209-halo-v1">
+  <link rel="stylesheet" href="assets/css/liquid-glass.css?v=20261209-halo-v1">
+  <link rel="stylesheet" href="assets/css/halo-theme.css?v=20261209-halo-v1">
 </head>
 <body>
 
@@ -117,8 +125,17 @@
             <span id="audioIcon">🔇</span>
           </button>
 
+          <!-- HALO Tactical HUD Theme Toggle -->
+          <button id="haloThemeBtn" class="nav-icon-btn btn-halo-theme" aria-label="Toggle HALO Holographic HUD Theme" title="Toggle HALO HUD Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" stroke-dasharray="14 4"/>
+              <circle cx="12" cy="12" r="4.2"/>
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+            </svg>
+          </button>
+
           <!-- Theme Toggle -->
-          <button id="themeToggleBtn" class="nav-icon-btn" aria-label="Toggle Dark/Light Mode" title="Toggle Theme">☀️</button>
+          <button id="themeToggleBtn" class="nav-icon-btn" aria-label="Toggle Dark/Light Mode" title="Toggle Dark / Light Theme">☀️</button>
 
           <!-- Executive Resume CTA -->
           <a href="Dilip_Kumar_Resume.pdf" target="_blank" class="btn-executive-resume" title="Download Verified Executive Resume (PDF)">
@@ -166,6 +183,10 @@
         <button id="mobileMenuSwarmBtn" class="btn-motion-preview is-running-toggle" style="width: 100%; justify-content: center; margin-bottom: 8px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(124, 58, 237, 0.25)); border: 1.5px solid rgba(56, 189, 248, 0.6); color: #ffffff;" onclick="document.getElementById('mobileMenuCloseBtn').click(); setTimeout(() => { if (window.__swarmRebuild) window.__swarmRebuild.start(); }, 250);">
           <span style="color: #38bdf8; font-size: 1.1rem;">✦</span>
           <span style="font-weight: 700;">Play Swarm Multiplayer Rebuild</span>
+        </button>
+        <button id="mobileMenuHaloBtn" class="btn-secondary" style="width: 100%; justify-content: center; margin-bottom: 8px; border-color: rgba(0, 240, 255, 0.45); background: rgba(0, 240, 255, 0.08);">
+          <span style="color: #00f0ff; font-size: 1.05rem;">◎</span>
+          <span style="font-weight: 700;">Activate HALO HUD Theme</span>
         </button>
         <button id="mobileMenuCliBtn" class="btn-secondary" style="width: 100%; justify-content: center;" onclick="document.getElementById('mobileMenuCloseBtn').click(); setTimeout(() => document.getElementById('openTerminalBtn').click(), 200);">
           <span>💻 Launch Cloud CLI</span>
@@ -288,14 +309,22 @@
           <div class="hero-visual">
             <div class="holo-pod-deck">
               
+              <!-- Luminous Orbital Halo Corona & SVG Telemetry Ring -->
+              <div class="halo-orbit-corona" aria-hidden="true"></div>
+              <svg class="halo-ring-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <circle cx="100" cy="100" r="92" stroke="#00f0ff" stroke-width="0.6" stroke-dasharray="18 6 4 6" opacity="0.75"/>
+                <circle cx="100" cy="100" r="84" stroke="#fbbf24" stroke-width="0.5" stroke-dasharray="2 8" opacity="0.55"/>
+                <path d="M100 4v8M100 188v8M4 100h8M188 100h8" stroke="#00f0ff" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+
               <!-- Ambient 3D Rotating Gyro Rings -->
               <div class="cyber-orbit-ring cyber-ring-1" aria-hidden="true"></div>
               <div class="cyber-orbit-ring cyber-ring-2" aria-hidden="true"></div>
 
-              <!-- Universe Cosmic Motion Backdrop -->
+              <!-- Universe Cosmic Motion Backdrop (Deferred post-LCP hydration) -->
               <div class="holo-video-backdrop" aria-hidden="true">
-                <video autoplay loop muted playsinline preload="metadata" poster="assets/media/universe.jpg" class="holo-universe-video">
-                  <source src="assets/media/universe.mp4" type="video/mp4">
+                <video autoplay loop muted playsinline preload="none" poster="assets/media/universe.jpg" class="holo-universe-video">
+                  <source data-src="assets/media/universe.mp4" type="video/mp4">
                 </video>
                 <div class="holo-video-mask"></div>
               </div>
@@ -319,9 +348,17 @@
                 </div>
 
                 <div class="holo-portrait-frame tilt-3d">
+                  <div class="halo-portrait-hud" aria-hidden="true">
+                    <div class="hud-laser-sweep"></div>
+                    <span class="hud-reticle hud-reticle-tl"></span>
+                    <span class="hud-reticle hud-reticle-tr"></span>
+                    <span class="hud-reticle hud-reticle-bl"></span>
+                    <span class="hud-reticle hud-reticle-br"></span>
+                    <span class="halo-hud-tag"><span class="halo-tag-dot"></span>HALO HUD // ONLINE</span>
+                  </div>
                   <picture>
                     <source srcset="assets/images/profile/DSC_0004_portrait.jpg" type="image/jpeg">
-                    <img src="assets/images/profile/DSC_0004_web.jpg" alt="Dilip Kumar - Multi-Cloud &amp; FinOps Architect" class="portrait-img" fetchpriority="high">
+                    <img src="assets/images/profile/DSC_0004_web.jpg" alt="Dilip Kumar - Multi-Cloud &amp; FinOps Architect" class="portrait-img" fetchpriority="high" decoding="async">
                   </picture>
                 </div>
               </div>
@@ -537,6 +574,7 @@
               <div class="arch-inspector-panel">
                 <div class="inspector-header">
                   <div class="inspector-type" id="inspectorType">Network Ingress</div>
+                  <span class="inspector-status-pill" id="inspectorStatus">● HEALTHY</span>
                   <h4 class="inspector-title" id="inspectorTitle">Route 53 &amp; Anycast DNS</h4>
                   <div class="inspector-sub" id="inspectorSubtitle">Global Edge Ingress</div>
                 </div>
@@ -2102,21 +2140,22 @@
   </div>
 
   <!-- Scripts (Deferred for High-Speed Asynchronous Parsing & Execution) -->
-  <script defer src="assets/js/audio-fx.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/telemetry-hud.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/command-palette.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/spotlight.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/canvas-network.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/finops-calculator.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/counter-animations.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/card-tilt.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/architecture-visualizer.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/cloud-terminal.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/scroll-progress.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/blueprint-diagrams.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/skills-reel.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/swarm.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/tab-presence.js?v=20261128-perf-v3"></script>
-  <script defer src="assets/js/main.js?v=20261128-perf-v3"></script>
+  <script defer src="assets/js/audio-fx.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/telemetry-hud.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/command-palette.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/spotlight.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/canvas-network.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/finops-calculator.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/counter-animations.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/card-tilt.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/architecture-visualizer.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/cloud-terminal.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/scroll-progress.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/blueprint-diagrams.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/skills-reel.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/swarm.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/tab-presence.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/halo-fx.js?v=20261209-halo-v1"></script>
+  <script defer src="assets/js/main.js?v=20261209-halo-v1"></script>
 </body>
 </html>

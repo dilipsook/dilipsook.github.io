@@ -1,0 +1,514 @@
+/* ==========================================================================
+   DILIP KUMAR PORTFOLIO — HALO LUMINOUS DESIGN & UNSC TACTICAL HUD THEME
+   1. Universal Halo Rings, Orbital Corona & Pointer Halo Aura (All Themes)
+   2. Full Selectable HALO Theme ([data-theme="halo"])
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. NAV HALO THEME TRIGGER BUTTON & MOBILE RING PARITY
+   -------------------------------------------------------------------------- */
+.btn-halo-theme {
+  color: #00f0ff;
+  border-color: rgba(0, 240, 255, 0.28);
+  position: relative;
+  overflow: visible;
+}
+
+.btn-halo-theme svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+.btn-halo-theme:hover svg {
+  transform: rotate(90deg) scale(1.1);
+  filter: drop-shadow(0 0 8px #00f0ff);
+}
+
+.btn-halo-theme.is-halo-active {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(251, 191, 36, 0.2)) !important;
+  border-color: #00f0ff !important;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+}
+
+.btn-halo-theme.is-halo-active svg {
+  animation: haloSpinSlow 8s linear infinite;
+  filter: drop-shadow(0 0 8px #00f0ff);
+}
+
+[data-theme="light"] .btn-halo-theme {
+  color: #0284c7;
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+@keyframes haloSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   2. UNIVERSAL HERO ORBITAL HALO CORONA & RING GEOMETRY
+   -------------------------------------------------------------------------- */
+.halo-orbit-corona {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  margin-top: -260px;
+  margin-left: -260px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 240, 255, 0.28) 55deg,
+    transparent 125deg,
+    rgba(191, 90, 242, 0.22) 200deg,
+    transparent 260deg,
+    rgba(16, 185, 129, 0.22) 320deg,
+    transparent 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 54%, rgba(0, 0, 0, 0.9) 62%, rgba(0, 0, 0, 0.9) 65%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 54%, rgba(0, 0, 0, 0.9) 62%, rgba(0, 0, 0, 0.9) 65%, transparent 72%);
+  animation: haloSpinSlow 24s linear infinite;
+  will-change: transform;
+}
+
+.halo-ring-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 560px;
+  height: 560px;
+  margin-top: -280px;
+  margin-left: -280px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.36;
+  animation: haloSpinSlow 42s linear infinite reverse;
+  will-change: transform;
+}
+
+[data-theme="light"] .halo-orbit-corona {
+  opacity: 0.42;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(2, 132, 199, 0.28) 60deg,
+    transparent 130deg,
+    rgba(99, 102, 241, 0.24) 220deg,
+    transparent 360deg
+  );
+}
+
+[data-theme="light"] .halo-ring-svg {
+  opacity: 0.26;
+}
+
+[data-theme="halo"] .halo-orbit-corona {
+  opacity: 0.95;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 240, 255, 0.65) 55deg,
+    transparent 120deg,
+    rgba(251, 191, 36, 0.5) 210deg,
+    transparent 270deg,
+    rgba(16, 185, 129, 0.45) 330deg,
+    transparent 360deg
+  );
+  filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.45));
+}
+
+[data-theme="halo"] .halo-ring-svg {
+  opacity: 0.78;
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+}
+
+/* Portrait Halo HUD Overlays (Tucked cleanly on corners, subtle in Dark, crisp in Halo) */
+.halo-portrait-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.32;
+  transition: opacity 0.4s ease;
+}
+
+[data-theme="light"] .halo-portrait-hud {
+  opacity: 0.14;
+}
+
+[data-theme="halo"] .halo-portrait-hud {
+  opacity: 1;
+}
+
+[data-theme="halo"] .hud-laser-sweep {
+  background: linear-gradient(90deg, transparent 5%, #00f0ff 45%, #fbbf24 55%, transparent 95%);
+  box-shadow: 0 0 16px 2px #00f0ff, 0 0 6px #fbbf24;
+}
+
+[data-theme="halo"] .hud-reticle {
+  border-color: #00f0ff;
+}
+
+.halo-hud-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(2, 10, 24, 0.78);
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #00f0ff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+[data-theme="halo"] .halo-hud-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.halo-hud-tag .halo-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 8px #fbbf24;
+  animation: pulseSubtleLive 1.8s infinite ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   3. MOUSE-FOLLOWING HALO CURSOR AURA (Desktop Fine Pointer Only)
+   -------------------------------------------------------------------------- */
+.halo-cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  margin-left: -22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 0 22px rgba(56, 189, 248, 0.25),
+    inset 0 0 12px rgba(56, 189, 248, 0.12);
+  pointer-events: none;
+  z-index: 99996;
+  opacity: 0;
+  transition: opacity 0.3s ease, width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease;
+  will-change: transform;
+}
+
+.halo-cursor-aura.is-visible {
+  opacity: 1;
+}
+
+.halo-cursor-aura.is-active {
+  width: 60px;
+  height: 60px;
+  margin-top: -30px;
+  margin-left: -30px;
+  border-color: rgba(0, 240, 255, 0.85);
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.45);
+}
+
+[data-theme="halo"] .halo-cursor-aura {
+  border-color: rgba(0, 240, 255, 0.72);
+  box-shadow: 0 0 26px rgba(0, 240, 255, 0.4), inset 0 0 12px rgba(251, 191, 36, 0.16);
+}
+
+[data-theme="light"] .halo-cursor-aura {
+  border-color: rgba(2, 132, 199, 0.38);
+  box-shadow: 0 0 18px rgba(2, 132, 199, 0.18);
+}
+
+@media (pointer: coarse), (max-width: 1024px) {
+  .halo-cursor-aura {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. HALO THEME TOAST FEEDBACK CAPSULE
+   -------------------------------------------------------------------------- */
+.halo-theme-toast {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translate3d(-50%, -14px, 0) scale(0.95);
+  z-index: 100005;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  border-radius: 9999px;
+  background: rgba(6, 16, 36, 0.92);
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 240, 255, 0.32);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ecfeff;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.halo-theme-toast.show {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+@media (max-width: 768px) {
+  .halo-theme-toast {
+    top: auto;
+    bottom: 22px;
+    font-size: 0.68rem;
+    padding: 7px 14px;
+    transform: translate3d(-50%, 14px, 0) scale(0.95);
+  }
+}
+
+[data-theme="light"] .halo-theme-toast {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(2, 132, 199, 0.45);
+  color: #0f172a;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   5. FULL HALO THEME ([data-theme="halo"]) — FORERUNNER & UNSC HUD
+   -------------------------------------------------------------------------- */
+[data-theme="halo"] {
+  --ios-glass-sheen: linear-gradient(135deg, rgba(0, 240, 255, 0.14) 0%, rgba(2, 132, 199, 0.04) 45%, rgba(251, 191, 36, 0.08) 100%);
+  --ios-glass-card-bg: rgba(5, 18, 40, 0.8);
+  --ios-glass-border: rgba(0, 240, 255, 0.24);
+  --ios-glass-border-hover: rgba(0, 240, 255, 0.78);
+  --ios-glass-blur: blur(26px) saturate(195%) contrast(106%);
+
+  --ios-glass-shadow:
+    inset 0 1px 1px 0 rgba(0, 240, 255, 0.45),
+    inset 0 0 0 1px rgba(0, 240, 255, 0.09),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.55),
+    0 20px 50px -12px rgba(0, 6, 20, 0.88),
+    0 0 22px rgba(0, 240, 255, 0.1);
+
+  --ios-glass-shadow-hover:
+    inset 0 1.5px 1.5px 0 rgba(0, 240, 255, 0.85),
+    inset 0 0 0 1px rgba(251, 191, 36, 0.35),
+    0 26px 65px -10px rgba(0, 6, 22, 0.92),
+    0 0 38px rgba(0, 240, 255, 0.34);
+
+  --ios-glass-pill-bg: linear-gradient(135deg, rgba(0, 240, 255, 0.15) 0%, rgba(5, 18, 40, 0.88) 100%);
+  --ios-glass-pill-border: rgba(0, 240, 255, 0.36);
+  --ios-glass-pill-shadow: inset 0 1px 0.5px 0 rgba(0, 240, 255, 0.5), 0 6px 20px rgba(0, 10, 26, 0.55);
+}
+
+[data-theme="halo"] body {
+  background-color: #020813;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 240, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 85% 45%, rgba(251, 191, 36, 0.08), transparent 65%);
+}
+
+[data-theme="halo"] .bg-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Halo Ambient Glow Orbs */
+[data-theme="halo"] .glow-orb-1 {
+  background: radial-gradient(circle at 40% 40%, #00f0ff 0%, #0284c7 45%, transparent 72%) !important;
+  opacity: 0.48 !important;
+}
+
+[data-theme="halo"] .glow-orb-2 {
+  background: radial-gradient(circle at 60% 40%, #fbbf24 0%, #0ea5e9 45%, transparent 72%) !important;
+  opacity: 0.32 !important;
+}
+
+[data-theme="halo"] .glow-orb-3 {
+  background: radial-gradient(circle at 50% 60%, #10b981 0%, #06b6d4 45%, transparent 72%) !important;
+  opacity: 0.38 !important;
+}
+
+[data-theme="halo"] .glow-orb-4 {
+  background: radial-gradient(circle at 50% 50%, #38bdf8 0%, #1d4ed8 45%, transparent 72%) !important;
+  opacity: 0.34 !important;
+}
+
+/* Halo Navbar & Brand Monogram */
+[data-theme="halo"] .navbar {
+  border-color: rgba(0, 240, 255, 0.35) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(0, 240, 255, 0.6),
+    0 14px 40px -10px rgba(0, 6, 20, 0.85),
+    0 0 26px rgba(0, 240, 255, 0.18) !important;
+}
+
+[data-theme="halo"] .brand-monogram {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.28) 0%, rgba(251, 191, 36, 0.22) 100%) !important;
+  border-color: rgba(0, 240, 255, 0.65) !important;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.6) !important;
+}
+
+[data-theme="halo"] .nav-link.active {
+  color: #00f0ff !important;
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
+}
+
+[data-theme="halo"] .btn-executive-resume {
+  background: linear-gradient(135deg, #00f0ff 0%, #0ea5e9 55%, #fbbf24 100%) !important;
+  color: #020813 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.45) !important;
+}
+
+/* Halo Primary CTA & Buttons */
+[data-theme="halo"] .btn-cinema-primary,
+[data-theme="halo"] .btn-luxury-primary {
+  background: linear-gradient(135deg, #00f0ff 0%, #0284c7 55%, #0ea5e9 100%) !important;
+  color: #020813 !important;
+  font-weight: 800 !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+}
+
+[data-theme="halo"] .btn-cinema-primary span {
+  color: #020813 !important;
+}
+
+[data-theme="halo"] .btn-cinema-primary:hover,
+[data-theme="halo"] .btn-luxury-primary:hover {
+  box-shadow: 0 0 42px rgba(0, 240, 255, 0.8), 0 0 18px rgba(251, 191, 36, 0.4) !important;
+}
+
+/* Halo Executive Pill & Section Tags */
+[data-theme="halo"] .executive-pill-badge {
+  background: rgba(0, 240, 255, 0.08) !important;
+  border-color: rgba(0, 240, 255, 0.38) !important;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.16) !important;
+}
+
+[data-theme="halo"] .pill-badge-role {
+  color: #fbbf24 !important;
+}
+
+[data-theme="halo"] .section-tag {
+  background: rgba(0, 240, 255, 0.12) !important;
+  border-color: rgba(0, 240, 255, 0.42) !important;
+  color: #00f0ff !important;
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.16);
+}
+
+[data-theme="halo"] .section-tag.tag-amber {
+  background: rgba(251, 191, 36, 0.12) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+  color: #fbbf24 !important;
+}
+
+[data-theme="halo"] .section-tag.tag-mint {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  color: #34d399 !important;
+}
+
+/* Halo Metric Numbers & Timeline */
+[data-theme="halo"] .metric-number {
+  background: linear-gradient(180deg, #ffffff 10%, #00f0ff 70%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="halo"] .timeline-node.current {
+  background: #00f0ff !important;
+  box-shadow: 0 0 0 6px rgba(0, 240, 255, 0.25), 0 0 22px #00f0ff !important;
+}
+
+[data-theme="halo"] .top-scroll-progress {
+  background: linear-gradient(90deg, #00f0ff 0%, #38bdf8 50%, #fbbf24 100%) !important;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.9) !important;
+}
+
+[data-theme="halo"] .side-rail-thumb {
+  background: linear-gradient(180deg, #00f0ff 0%, #0ea5e9 55%, #fbbf24 100%) !important;
+}
+
+[data-theme="halo"] .skills-reel-deck,
+[data-theme="halo"] .calc-results-card,
+[data-theme="halo"] .arch-topology-canvas-wrap,
+[data-theme="halo"] .arch-inspector-panel {
+  border-color: rgba(0, 240, 255, 0.35) !important;
+  box-shadow: inset 0 1px 1px rgba(0, 240, 255, 0.35), 0 16px 40px rgba(0, 6, 20, 0.75) !important;
+}
+
+[data-theme="halo"] .holo-portrait-frame {
+  border-color: rgba(0, 240, 255, 0.65) !important;
+  box-shadow: 0 25px 65px -15px rgba(0, 8, 24, 0.92), 0 0 38px rgba(0, 240, 255, 0.32) !important;
+}
+
+/* Mobile Responsive Halo Adjustments */
+@media (max-width: 768px) {
+  .nav-actions {
+    gap: 4px !important;
+  }
+
+  .nav-icon-btn,
+  #btnNavMotion,
+  .btn-motion {
+    width: 33px !important;
+    height: 33px !important;
+  }
+
+  .burger-btn {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .halo-orbit-corona {
+    width: 340px !important;
+    height: 340px !important;
+    margin-top: -170px !important;
+    margin-left: -170px !important;
+  }
+
+  .halo-ring-svg {
+    width: 370px !important;
+    height: 370px !important;
+    margin-top: -185px !important;
+    margin-left: -185px !important;
+  }
+
+  [data-theme="halo"] .navbar {
+    background: var(--ios-glass-sheen), rgba(4, 15, 34, 0.88) !important;
+    border-color: rgba(0, 240, 255, 0.42) !important;
+  }
+
+  [data-theme="halo"] .mobile-menu {
+    background: var(--ios-glass-sheen), rgba(4, 14, 30, 0.94) !important;
+    border-left-color: rgba(0, 240, 255, 0.35) !important;
+  }
+}

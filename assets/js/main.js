@@ -4,29 +4,91 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // Theme Toggle (Dark / Light Mode) - DEFAULT TO DARK MODE
+  // Theme Engine (Obsidian Dark / Executive Light / HALO Tactical HUD)
   const themeToggleBtn = document.getElementById('themeToggleBtn');
-  // Default strictly to dark mode across all visitor sessions
-  const savedTheme = localStorage.getItem('dilip-theme-v3') || 'dark';
+  const haloThemeBtn = document.getElementById('haloThemeBtn');
+  const mobileMenuHaloBtn = document.getElementById('mobileMenuHaloBtn');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-  function setTheme(theme) {
-    if (theme === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
-      if (themeToggleBtn) themeToggleBtn.textContent = '🌙';
-      localStorage.setItem('dilip-theme-v3', 'light');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      if (themeToggleBtn) themeToggleBtn.textContent = '☀️';
-      localStorage.setItem('dilip-theme-v3', 'dark');
+  const savedTheme = localStorage.getItem('dilip-theme-v3') || 'dark';
+  let lastBaseTheme = savedTheme === 'light' ? 'light' : 'dark';
+  let toastTimer = null;
+
+  function showThemeToast(theme) {
+    let toast = document.getElementById('haloThemeToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'haloThemeToast';
+      toast.className = 'halo-theme-toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    const labels = {
+      halo: '◎ HALO HUD THEME ACTIVATED',
+      light: '☀️ EXECUTIVE LIGHT MODE',
+      dark: '🌙 OBSIDIAN DARK MODE'
+    };
+    toast.textContent = labels[theme] || labels.dark;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
+  }
+
+  function setTheme(theme, announce = false) {
+    const validTheme = (theme === 'light' || theme === 'halo') ? theme : 'dark';
+    if (validTheme !== 'halo') {
+      lastBaseTheme = validTheme;
+    }
+
+    document.documentElement.setAttribute('data-theme', validTheme);
+    localStorage.setItem('dilip-theme-v3', validTheme);
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', validTheme === 'light' ? '#f5f5f7' : validTheme === 'halo' ? '#020813' : '#030712');
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.textContent = validTheme === 'light' ? '🌙' : '☀️';
+      themeToggleBtn.setAttribute('aria-pressed', validTheme === 'light' ? 'true' : 'false');
+    }
+
+    const isHalo = validTheme === 'halo';
+    if (haloThemeBtn) {
+      haloThemeBtn.classList.toggle('is-halo-active', isHalo);
+      haloThemeBtn.setAttribute('aria-pressed', isHalo ? 'true' : 'false');
+    }
+    if (mobileMenuHaloBtn) {
+      mobileMenuHaloBtn.classList.toggle('is-halo-active', isHalo);
+      mobileMenuHaloBtn.innerHTML = isHalo
+        ? '<span style="color:#00f0ff;font-size:1.05rem;">◎</span><span style="font-weight:700;">Exit HALO HUD Theme</span>'
+        : '<span style="color:#00f0ff;font-size:1.05rem;">◎</span><span style="font-weight:700;">Activate HALO HUD Theme</span>';
+    }
+
+    if (announce) {
+      showThemeToast(validTheme);
+      if (window.DilipAudio) window.DilipAudio.playClick();
     }
   }
 
-  // Initialize theme with dark mode default
-  setTheme(savedTheme);
+  window.setPortfolioTheme = (t) => setTheme(t, true);
+
+  // Initialize saved theme without toast on first paint
+  setTheme(savedTheme, false);
 
   themeToggleBtn?.addEventListener('click', () => {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    setTheme(isLight ? 'dark' : 'light');
+    const current = document.documentElement.getAttribute('data-theme');
+    setTheme(current === 'light' ? 'dark' : 'light', true);
+  });
+
+  function toggleHaloTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    setTheme(current === 'halo' ? lastBaseTheme : 'halo', true);
+  }
+
+  haloThemeBtn?.addEventListener('click', toggleHaloTheme);
+  mobileMenuHaloBtn?.addEventListener('click', () => {
+    closeMenu();
+    setTimeout(toggleHaloTheme, 180);
   });
 
 

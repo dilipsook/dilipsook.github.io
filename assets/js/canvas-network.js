@@ -16,11 +16,22 @@
   let ripples = [];
   let mouse = { x: -9999, y: -9999, radius: 140 };
 
-  const COLORS = {
-    azure: { r: 56, g: 189, b: 248 },
-    aws: { r: 255, g: 153, b: 0 },
-    finops: { r: 16, g: 185, b: 129 }
+  const THEMES = {
+    default: {
+      azure: { r: 56, g: 189, b: 248 },
+      aws: { r: 255, g: 153, b: 0 },
+      finops: { r: 16, g: 185, b: 129 }
+    },
+    halo: {
+      azure: { r: 0, g: 240, b: 255 },
+      aws: { r: 251, g: 191, b: 36 },
+      finops: { r: 16, g: 185, b: 129 }
+    }
   };
+
+  function getActivePalette() {
+    return document.documentElement.getAttribute('data-theme') === 'halo' ? THEMES.halo : THEMES.default;
+  }
 
   const COLOR_KEYS = ['azure', 'aws', 'finops'];
 
@@ -34,6 +45,7 @@
 
   function initNodes() {
     nodes = [];
+    const palette = getActivePalette();
     const count = Math.min(Math.floor((width * height) / 18000), 75);
     for (let i = 0; i < count; i++) {
       const type = COLOR_KEYS[Math.floor(Math.random() * COLOR_KEYS.length)];
@@ -44,10 +56,19 @@
         vy: (Math.random() - 0.5) * 0.45,
         radius: Math.random() * 2 + 1.5,
         type: type,
-        color: COLORS[type]
+        color: palette[type]
       });
     }
   }
+
+  // Dynamically refresh node palette when theme changes (e.g. Dark <-> Halo)
+  const themeObs = new MutationObserver(() => {
+    const palette = getActivePalette();
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].color = palette[nodes[i].type];
+    }
+  });
+  themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   let isPaused = false;
   document.addEventListener('visibilitychange', () => {
@@ -92,7 +113,8 @@
   function createRipple(clientX, clientY) {
     if (clientX <= 0 && clientY <= 0) return;
 
-    const chosenColor = COLORS[COLOR_KEYS[Math.floor(Math.random() * COLOR_KEYS.length)]];
+    const palette = getActivePalette();
+    const chosenColor = palette[COLOR_KEYS[Math.floor(Math.random() * COLOR_KEYS.length)]];
     ripples.push({
       x: clientX,
       y: clientY,

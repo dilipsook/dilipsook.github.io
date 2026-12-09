@@ -403,7 +403,7 @@ body {
   color: #059669 !important;
 }
 
-/* Card Hover Elevation */
+/* Card Hover Elevation (non-!important transform preserves 3D VisionOS tilt JS) */
 .pillar-card:hover,
 .project-card:hover,
 .project-cinema-card:hover,
@@ -415,7 +415,7 @@ body {
 .contact-form-card:hover {
   border-color: var(--ios-glass-border-hover) !important;
   box-shadow: var(--ios-glass-shadow-hover) !important;
-  transform: translateY(-5px) scale(1.008) !important;
+  transform: translateY(-5px) scale(1.008);
 }
 
 /* Portrait Pod & Keynote Badge Floating Precision */
